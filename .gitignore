@@ -1,0 +1,42 @@
+# ==========================================
+# 1. Security & Credentials (CRITICAL)
+# ==========================================
+secrets/
+*.env
+*.pem
+*.key
+
+# ==========================================
+# 2. Database & State
+# ==========================================
+data/
+*.db
+*.sqlite3
+
+# ==========================================
+# 3. Terraform Local State (Just in case)
+# ==========================================
+terraform/.terraform/
+terraform/.terraform.lock.hcl
+terraform/*.tfstate
+terraform/*.tfstate.backup
+terraform/*.tfvars
+
+# ==========================================
+# 4. Python Environment & Caches
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# ==========================================
+# 5. OS & IDE
+# ==========================================
+.DS_Store
+.vscode/
+.idea/
+*.swp

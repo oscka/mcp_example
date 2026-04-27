@@ -1,0 +1,18 @@
+---
+# Ansible 접속 및 실행 설정
+ansible_user: "{{ lookup('env', 'VM_USER') | default('agent')}}"
+ansible_password: "{{ lookup('env', 'VM_PASSWORD')}}"
+ansible_become_password: "{{ lookup('env', 'VM_PASSWORD')}}"
+ansible_become: yes
+ansible_become_method: sudo
+
+common_packages:
+  - python3
+  - python3-pip
+  - ca-certificates
+  - curl
+  - wget
+  - vim
+  - git
+  - net-tools
+  - htop

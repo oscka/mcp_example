@@ -1,0 +1,10 @@
+mcp>=0.1.0
+fastapi
+fastapi-mcp
+uvicorn
+aiosqlite
+python-dotenv
+ansible
+proxmoxer
+requests
+pydantic

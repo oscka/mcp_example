@@ -1,0 +1,31 @@
+---
+plugin: community.proxmox.proxmox
+
+validate_certs: false
+want_proxmox_nodes_ansible_host: true
+
+# 네트워크 정보 수집
+want_facts: true
+compose:
+  ansible_host: proxmox_agent_interfaces[1]['ip-addresses'][0] | split('/') | first
+  ansible_user: "lookup('env', 'VM_USER') | default('agent')"
+  ansible_become: true
+  ansible_become_method: "'sudo'"
+  ansible_become_pass: "lookup('env', 'VM_PASSWORD')"
+
+# 물리 노드 제외
+exclude_nodes: true
+
+# 필터 설정
+strict: true
+filters:
+  - proxmox_vmtype == 'qemu'
+  - proxmox_status == 'running'
+  - "'sandbox' in (proxmox_tags_parsed | default([]))"
+
+# 그룹화 설정
+keyed_groups:
+  - key: proxmox_tags_parsed
+    prefix: ""
+    separator: ""
+    leading_separator: false

@@ -1,0 +1,18 @@
+services:
+  sandbox-provisioner:
+    build: .
+    container_name: sandbox-provisioner
+    ports:
+      - "8000:8000"
+    environment:
+      - TZ=Asia/Seoul
+    env_file:
+      - ./secrets/.env
+    volumes:
+      - ./data:/app/data
+      - ./terraform:/app/terraform
+      - ./ansible:/app/ansible
+      - ./secrets:/app/secrets
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped  
